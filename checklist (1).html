@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オフラインマーケ適性チェック</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;background:#f5f4f0;color:#1a1a1a;padding:16px 12px 40px}
+h1{font-size:18px;font-weight:600;margin-bottom:4px}
+.sub{font-size:12px;color:#888;margin-bottom:16px}
+.sec{background:#fff;border-radius:14px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.sh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #f0ede6}
+.bdg{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;flex-shrink:0}
+.ba{background:#E1F5EE;color:#0F6E56}.bb{background:#EEEDFE;color:#3C3489}.bc{background:#FAEEDA;color:#633806}
+.st{font-size:14px;font-weight:600;flex:1}
+.feel{font-size:12px;font-style:italic;color:#888;background:#faf9f6;border-radius:8px;padding:8px 12px;margin:10px 14px 4px;border-left:3px solid #ddd;line-height:1.6}
+.chks{padding:4px 14px 10px}
+.ci{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f5f4f0}
+.ci:last-child{border-bottom:none}
+.cl{flex:1;font-size:13px;line-height:1.5}
+.ng{font-size:10px;padding:1px 6px;border-radius:10px;background:#FCEBEB;color:#A32D2D;margin-left:4px;display:inline-block}
+.rg{display:flex;gap:6px;flex-shrink:0}
+.rb{width:44px;height:44px;min-width:44px;border-radius:50%;border:1.5px solid #ddd;background:#f5f4f0;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.oo{background:#E1F5EE;border-color:#0F6E56;color:#0F6E56}
+.tt{background:#FAEEDA;border-color:#633806;color:#633806}
+.xx{background:#FCEBEB;border-color:#A32D2D;color:#A32D2D}
+.ta{padding:10px 14px;border-top:1px solid #f0ede6;background:#faf9f6}
+.tl{font-size:11px;color:#888;margin-bottom:8px}
+.tr{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tc{border:1.5px solid #ddd;border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tca{border-color:#0F6E56;background:#E1F5EE}
+.tcb{border-color:#3C3489;background:#EEEDFE}
+.tn{font-size:13px;font-weight:600;margin-bottom:3px}
+.td{font-size:11px;color:#888;line-height:1.5}
+.sw{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sc{background:#f5f4f0;border-radius:10px;padding:12px 6px;text-align:center}
+.sn{font-size:24px;font-weight:600}
+.sl{font-size:11px;color:#888;margin-top:2px}
+#judge{text-align:center;padding:12px;border-radius:10px;font-size:14px;font-weight:600;line-height:1.5;background:#f0ede6;color:#888;margin-bottom:10px}
+.btn{display:block;width:100%;margin-top:10px;padding:14px;font-size:14px;font-weight:500;background:#fff;border:1.5px solid #ccc;border-radius:10px;cursor:pointer;color:#1a1a1a;font-family:inherit;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn-main{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+#result-area{display:none;margin-top:12px;background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+#result-area p{font-size:12px;color:#888;margin-bottom:8px}
+textarea{width:100%;height:180px;font-size:12px;border:1px solid #ddd;border-radius:8px;padding:10px;font-family:inherit;resize:none;line-height:1.6}
+</style>
+</head>
+<body>
+<h1>オフラインマーケ適性チェック</h1>
+<p class="sub">現地下見時に記入 → ミーティングでそのまま共有</p>
+
+<div class="sec"><div class="sh"><span class="bdg ba">視認性</span><span class="st">① 気づかれるか</span></div>
+<p class="feel">「ここ、人がそもそもマチルダに気づける？」</p>
+<div class="chks">
+<div class="ci"><span class="cl">ワゴンが自然に視界に入る</span><div class="rg"><div class="rb" data-n="s1-0" data-v="o">◎</div><div class="rb" data-n="s1-0" data-v="t">△</div><div class="rb" data-n="s1-0" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">遠くから存在が認識できる</span><div class="rg"><div class="rb" data-n="s1-1" data-v="o">◎</div><div class="rb" data-n="s1-1" data-v="t">△</div><div class="rb" data-n="s1-1" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">人の流れに正面を向けられる</span><div class="rg"><div class="rb" data-n="s1-2" data-v="o">◎</div><div class="rb" data-n="s1-2" data-v="t">△</div><div class="rb" data-n="s1-2" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">柱裏・奥まった場所・暗所ではない<span class="ng">NG確認</span></span><div class="rg"><div class="rb" data-n="s1-3" data-v="o">◎</div><div class="rb" data-n="s1-3" data-v="t">△</div><div class="rb" data-n="s1-3" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">早歩き導線ではない<span class="ng">NG確認</span></span><div class="rg"><div class="rb" data-n="s1-4" data-v="o">◎</div><div class="rb" data-n="s1-4" data-v="t">△</div><div class="rb" data-n="s1-4" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">視線が他に引っ張られる要素がない</span><div class="rg"><div class="rb" data-n="s1-5" data-v="o">◎</div><div class="rb" data-n="s1-5" data-v="t">△</div><div class="rb" data-n="s1-5" data-v="x">✕</div></div></div>
+</div></div>
+
+<div class="sec"><div class="sh"><span class="bdg ba">声かけ</span><span class="st">② 声かけが成立するか</span></div>
+<p class="feel">「スタッフが声をかけ、歩行者が自然に応じられる距離感か？」</p>
+<div class="chks">
+<div class="ci"><span class="cl">声出しNGの規制がない</span><div class="rg"><div class="rb" data-n="s2-0" data-v="o">◎</div><div class="rb" data-n="s2-0" data-v="t">△</div><div class="rb" data-n="s2-0" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">電車・車道が近すぎない<span class="ng">NG確認</span></span><div class="rg"><div class="rb" data-n="s2-1" data-v="o">◎</div><div class="rb" data-n="s2-1" data-v="t">△</div><div class="rb" data-n="s2-1" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">人との距離感が適切</span><div class="rg"><div class="rb" data-n="s2-2" data-v="o">◎</div><div class="rb" data-n="s2-2" data-v="t">△</div><div class="rb" data-n="s2-2" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">足を止めても人の流れを邪魔しない</span><div class="rg"><div class="rb" data-n="s2-3" data-v="o">◎</div><div class="rb" data-n="s2-3" data-v="t">△</div><div class="rb" data-n="s2-3" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">雨でも会話できる場所がある</span><div class="rg"><div class="rb" data-n="s2-4" data-v="o">◎</div><div class="rb" data-n="s2-4" data-v="t">△</div><div class="rb" data-n="s2-4" data-v="x">✕</div></div></div>
+</div></div>
+
+<div class="sec"><div class="sh"><span class="bdg bb">停留性</span><span class="st">③ 立ち止まれるか</span></div>
+<p class="feel">「5秒だけ話聞こうかな、という安心感が持てる？」</p>
+<div class="chks">
+<div class="ci"><span class="cl">歩行速度が速すぎない</span><div class="rg"><div class="rb" data-n="s3-0" data-v="o">◎</div><div class="rb" data-n="s3-0" data-v="t">△</div><div class="rb" data-n="s3-0" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">駅直結の急ぎ動線ではない<span class="ng">NG確認</span></span><div class="rg"><div class="rb" data-n="s3-1" data-v="o">◎</div><div class="rb" data-n="s3-1" data-v="t">△</div><div class="rb" data-n="s3-1" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">ベビーカーが止まれるスペースがある</span><div class="rg"><div class="rb" data-n="s3-2" data-v="o">◎</div><div class="rb" data-n="s3-2" data-v="t">△</div><div class="rb" data-n="s3-2" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">後ろから来る人の圧迫感がない</span><div class="rg"><div class="rb" data-n="s3-3" data-v="o">◎</div><div class="rb" data-n="s3-3" data-v="t">△</div><div class="rb" data-n="s3-3" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">帰宅導線の緩みがある</span><div class="rg"><div class="rb" data-n="s3-4" data-v="o">◎</div><div class="rb" data-n="s3-4" data-v="t">△</div><div class="rb" data-n="s3-4" data-v="x">✕</div></div></div>
+</div></div>
+
+<div class="sec"><div class="sh"><span class="bdg bb">開放性</span><span class="st">④ 街の空気感</span></div>
+<p class="feel">「この街の人、会話に心を開きそう？」</p>
+<div class="chks">
+<div class="ci"><span class="cl">目を合わせてくれる・チラ見してくれる</span><div class="rg"><div class="rb" data-n="s4-0" data-v="o">◎</div><div class="rb" data-n="s4-0" data-v="t">△</div><div class="rb" data-n="s4-0" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">子ども連れや余裕ある歩行者が多い</span><div class="rg"><div class="rb" data-n="s4-1" data-v="o">◎</div><div class="rb" data-n="s4-1" data-v="t">△</div><div class="rb" data-n="s4-1" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">暮らしを感じる街</span><div class="rg"><div class="rb" data-n="s4-2" data-v="o">◎</div><div class="rb" data-n="s4-2" data-v="t">△</div><div class="rb" data-n="s4-2" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">超ビジネス街・タワマン直結動線ではない<span class="ng">NG確認</span></span><div class="rg"><div class="rb" data-n="s4-3" data-v="o">◎</div><div class="rb" data-n="s4-3" data-v="t">△</div><div class="rb" data-n="s4-3" data-v="x">✕</div></div></div>
+</div></div>
+
+<div class="sec"><div class="sh"><span class="bdg bc">最重要</span><span class="st">⑤ 潜在顧客密度</span></div>
+<p class="feel">「この人たち、夜ごはんに困ってそう？」</p>
+<div class="chks">
+<div class="ci"><span class="cl">子育て世帯・保育園帰り動線がある</span><div class="rg"><div class="rb" data-n="s5-0" data-v="o">◎</div><div class="rb" data-n="s5-0" data-v="t">△</div><div class="rb" data-n="s5-0" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">スーパー袋を持っている人が見える</span><div class="rg"><div class="rb" data-n="s5-1" data-v="o">◎</div><div class="rb" data-n="s5-1" data-v="t">△</div><div class="rb" data-n="s5-1" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">夕方以降に疲れた帰宅者が多い</span><div class="rg"><div class="rb" data-n="s5-2" data-v="o">◎</div><div class="rb" data-n="s5-2" data-v="t">△</div><div class="rb" data-n="s5-2" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">忙しいけど生活をちゃんとしたい層がいそう</span><div class="rg"><div class="rb" data-n="s5-3" data-v="o">◎</div><div class="rb" data-n="s5-3" data-v="t">△</div><div class="rb" data-n="s5-3" data-v="x">✕</div></div></div>
+</div></div>
+
+<div class="sec"><div class="sh"><span class="bdg bc">運営設計</span><span class="st">⑥ 接客タイプの見立て</span></div>
+<p class="feel">「スタッフ配置の参考に、どちらのタイプか？」</p>
+<div class="chks">
+<div class="ci"><span class="cl">通行量が多い（認知獲得がメイン）</span><div class="rg"><div class="rb" data-n="s6-0" data-v="o">◎</div><div class="rb" data-n="s6-0" data-v="t">△</div><div class="rb" data-n="s6-0" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">人は少なめだが深く話せる雰囲気</span><div class="rg"><div class="rb" data-n="s6-1" data-v="o">◎</div><div class="rb" data-n="s6-1" data-v="t">△</div><div class="rb" data-n="s6-1" data-v="x">✕</div></div></div>
+<div class="ci"><span class="cl">ヒアリング・提案が活きそうな場所</span><div class="rg"><div class="rb" data-n="s6-2" data-v="o">◎</div><div class="rb" data-n="s6-2" data-v="t">△</div><div class="rb" data-n="s6-2" data-v="x">✕</div></div></div>
+</div>
+<div class="ta"><div class="tl">接客タイプを選択（任意）</div>
+<div class="tr">
+<div class="tc" id="tcA"><div class="tn" style="color:#0F6E56">A. 流量型</div><div class="td">人が多い・認知獲得<br>声量・瞬間訴求</div></div>
+<div class="tc" id="tcB"><div class="tn" style="color:#3C3489">B. 対話型</div><div class="td">深く話せる<br>ヒアリング・提案</div></div>
+</div></div></div>
+
+<div class="sw">
+<div class="sg">
+<div class="sc"><div class="sn" id="so">0</div><div class="sl">◎ 問題なし</div></div>
+<div class="sc"><div class="sn" id="st">0</div><div class="sl">△ 要確認</div></div>
+<div class="sc"><div class="sn" id="sx">0</div><div class="sl">✕ 懸念あり</div></div>
+</div>
+<div id="judge">チェックを入れると判定が出ます</div>
+<button class="btn btn-main" id="sbtn" type="button">結果テキストを生成する 📋</button>
+<button class="btn" id="rbtn" type="button">リセット</button>
+</div>
+
+<div id="result-area">
+<p>結果テキスト（コピーしてSlackなどに貼り付け）</p>
+<textarea id="result-text" readonly></textarea>
+<button class="btn" id="copybtn" type="button">テキストをコピー</button>
+</div>
+
+<script>
+var S = {};
+var TV = null;
+var LB = {
+  's1-0':'ワゴンが自然に視界に入る','s1-1':'遠くから存在が認識できる','s1-2':'人の流れに正面を向けられる',
+  's1-3':'柱裏・奥まった場所・暗所ではない','s1-4':'早歩き導線ではない','s1-5':'視線が他に引っ張られる要素がない',
+  's2-0':'声出しNGの規制がない','s2-1':'電車・車道が近すぎない','s2-2':'人との距離感が適切',
+  's2-3':'足を止めても人の流れを邪魔しない','s2-4':'雨でも会話できる場所がある',
+  's3-0':'歩行速度が速すぎない','s3-1':'駅直結の急ぎ動線ではない','s3-2':'ベビーカーが止まれるスペースがある',
+  's3-3':'後ろから来る人の圧迫感がない','s3-4':'帰宅導線の緩みがある',
+  's4-0':'目を合わせてくれる・チラ見してくれる','s4-1':'子ども連れや余裕ある歩行者が多い',
+  's4-2':'暮らしを感じる街','s4-3':'超ビジネス街・タワマン直結動線ではない',
+  's5-0':'子育て世帯・保育園帰り動線がある','s5-1':'スーパー袋を持っている人が見える',
+  's5-2':'夕方以降に疲れた帰宅者が多い','s5-3':'忙しいけど生活をちゃんとしたい層がいそう',
+  's6-0':'通行量が多い（認知獲得がメイン）','s6-1':'人は少なめだが深く話せる雰囲気','s6-2':'ヒアリング・提案が活きそうな場所'
+};
+var CN = {s1:6,s2:5,s3:5,s4:4,s5:4,s6:3};
+var SN = {s1:'① 気づかれるか',s2:'② 声かけが成立するか',s3:'③ 立ち止まれるか',s4:'④ 街の空気感',s5:'⑤ 潜在顧客密度',s6:'⑥ 接客タイプ'};
+
+function upd() {
+  var o=0, t=0, x=0;
+  var keys = Object.keys(S);
+  for (var i=0; i<keys.length; i++) {
+    var v = S[keys[i]];
+    if (v==='o') o++; else if (v==='t') t++; else if (v==='x') x++;
+  }
+  document.getElementById('so').textContent = o;
+  document.getElementById('st').textContent = t;
+  document.getElementById('sx').textContent = x;
+  var j = document.getElementById('judge');
+  var tot = o+t+x;
+  if (!tot) {
+    j.style.background = '#f0ede6'; j.style.color = '#888';
+    j.textContent = 'チェックを入れると判定が出ます';
+    return;
+  }
+  var p = (o*2+t) / (tot*2);
+  if (p >= 0.75) {
+    j.style.background = '#E1F5EE'; j.style.color = '#0F6E56';
+    j.textContent = '◎ オフラインマーケの効果が期待できます！';
+  } else if (p >= 0.45) {
+    j.style.background = '#FAEEDA'; j.style.color = '#633806';
+    j.textContent = '△ 条件付きで可能。懸念点の確認を推奨';
+  } else {
+    j.style.background = '#FCEBEB'; j.style.color = '#A32D2D';
+    j.textContent = '✕ 効果が出づらい可能性あり';
+  }
+}
+
+var rbs = document.querySelectorAll('.rb');
+for (var i=0; i<rbs.length; i++) {
+  (function(el) {
+    el.addEventListener('click', function() {
+      var n = el.getAttribute('data-n');
+      var v = el.getAttribute('data-v');
+      S[n] = (S[n] === v) ? null : v;
+      var group = document.querySelectorAll('[data-n="' + n + '"]');
+      for (var j=0; j<group.length; j++) {
+        var bv = group[j].getAttribute('data-v');
+        group[j].className = 'rb' + (S[n] && S[n]===bv ? ' '+(bv==='o'?'oo':bv==='t'?'tt':'xx') : '');
+      }
+      upd();
+    });
+  })(rbs[i]);
+}
+
+document.getElementById('tcA').addEventListener('click', function() {
+  TV = (TV==='A') ? null : 'A';
+  document.getElementById('tcA').className = 'tc' + (TV==='A' ? ' tca' : '');
+  document.getElementById('tcB').className = 'tc' + (TV==='B' ? ' tcb' : '');
+});
+document.getElementById('tcB').addEventListener('click', function() {
+  TV = (TV==='B') ? null : 'B';
+  document.getElementById('tcA').className = 'tc' + (TV==='A' ? ' tca' : '');
+  document.getElementById('tcB').className = 'tc' + (TV==='B' ? ' tcb' : '');
+});
+
+document.getElementById('rbtn').addEventListener('click', function() {
+  S = {}; TV = null;
+  for (var i=0; i<rbs.length; i++) rbs[i].className = 'rb';
+  document.getElementById('tcA').className = 'tc';
+  document.getElementById('tcB').className = 'tc';
+  document.getElementById('result-area').style.display = 'none';
+  upd();
+});
+
+document.getElementById('sbtn').addEventListener('click', function() {
+  var o=0, t=0, x=0, lines=[];
+  var keys = Object.keys(S);
+  for (var i=0; i<keys.length; i++) {
+    var v = S[keys[i]];
+    if (v==='o') o++; else if (v==='t') t++; else if (v==='x') x++;
+  }
+  if (!o && !t && !x) { alert('チェックを入れてください'); return; }
+  var skeys = ['s1','s2','s3','s4','s5','s6'];
+  for (var si=0; si<skeys.length; si++) {
+    var s = skeys[si];
+    var items = [];
+    for (var ii=0; ii<CN[s]; ii++) {
+      var k = s+'-'+ii;
+      if (S[k]) items.push((S[k]==='o'?'◎':S[k]==='t'?'△':'✕')+' '+LB[k]);
+    }
+    if (items.length) lines.push('【'+SN[s]+'】\n'+items.join('\n'));
+  }
+  var jtext = document.getElementById('judge').textContent;
+  var txt = '＝オフラインマーケ適性チェック結果＝\n\n'
+    + '判定：' + jtext + '\n'
+    + '◎:'+o+' △:'+t+' ✕:'+x+'\n'
+    + '接客タイプ：'+(TV ? TV+'タイプ' : '未選択')+'\n\n'
+    + lines.join('\n\n');
+  var ra = document.getElementById('result-area');
+  document.getElementById('result-text').value = txt;
+  ra.style.display = 'block';
+  ra.scrollIntoView({behavior:'smooth'});
+});
+
+document.getElementById('copybtn').addEventListener('click', function() {
+  var ta = document.getElementById('result-text');
+  ta.select();
+  ta.setSelectionRange(0, 99999);
+  try {
+    document.execCommand('copy');
+    document.getElementById('copybtn').textContent = 'コピーしました！✓';
+    setTimeout(function(){ document.getElementById('copybtn').textContent = 'テキストをコピー'; }, 2000);
+  } catch(e) {
+    alert('長押しして「コピー」を選択してください');
+  }
+});
+</script>
+</body>
+</html>
